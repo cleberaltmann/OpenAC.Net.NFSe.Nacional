@@ -25,6 +25,12 @@ public sealed class RTCInfoTributosIBSCBS
     /// <summary>
     /// Grupo de informações relacionadas ao IBS e à CBS.
     /// </summary>
-    [DFeElement("gIBSCBS", Ocorrencia = Ocorrencia.Obrigatoria)]
-    public RTCInfoTributosSitClas GrupoIBSCBS { get; set; } = new();
+    [DFeElement(TipoCampo.Str, "CST", Min = 3, Max = 3, Ocorrencia = Ocorrencia.NaoObrigatoria)]
+    public string? CodigoSituacaoTributaria { get; set; }
+
+    [DFeElement(TipoCampo.Str, "cClassTrib", Min = 6, Max = 6, Ocorrencia = Ocorrencia.NaoObrigatoria)]
+    public string? CodigoClassificacaoTributaria { get; set; }
+
+    [DFeElement("gIBSCBS", Ocorrencia = Ocorrencia.NaoObrigatoria)]
+    public RTCInfoTributosSitClas? GrupoIBSCBS { get; set; } = new();
 }

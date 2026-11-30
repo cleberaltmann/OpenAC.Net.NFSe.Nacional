@@ -55,14 +55,34 @@ public sealed class ServicoExterior
     /// <summary>
     /// Código da moeda (3 dígitos).
     /// </summary>
-    [DFeElement(TipoCampo.Int, "tpMoeda", Min = 3, Max = 3, Ocorrencia = Ocorrencia.Obrigatoria)]
+    [DFeIgnore]
     public int CodMoeda { get; set; }
+
+    [DFeElement(TipoCampo.Str, "tpMoeda", Min = 3, Max = 3, Ocorrencia = Ocorrencia.Obrigatoria)]
+    public string CodigoMoedaXml
+    {
+        get => CodMoeda.ToString("D3", System.Globalization.CultureInfo.InvariantCulture);
+        set => CodMoeda = int.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+    }
 
     /// <summary>
     /// Valor do serviço na moeda informada.
     /// </summary>
-    [DFeElement(TipoCampo.De2, "vServMoeda", Min = 4, Max = 18, Ocorrencia = Ocorrencia.Obrigatoria)]
-    public decimal ValorServico { get; set; }
+    [DFeIgnore]
+    public decimal ValorServico
+    {
+        get => ValorServicoXml.GetValueOrDefault();
+        set => ValorServicoXml = value;
+    }
+
+    [DFeElement(TipoCampo.De2, "vServMoeda", Min = 4, Max = 18, Ocorrencia = Ocorrencia.NaoObrigatoria)]
+    public decimal? ValorServicoXml { get; set; }
+
+    [DFeElement(TipoCampo.Str, "nFatura", Min = 1, Max = 20, Ocorrencia = Ocorrencia.NaoObrigatoria)]
+    public string? NumeroFatura { get; set; }
+
+    [DFeElement(TipoCampo.De2, "vFatura", Ocorrencia = Ocorrencia.NaoObrigatoria)]
+    public decimal? ValorFatura { get; set; }
 
     /// <summary>
     /// Apoio ao comércio exterior pelo prestador.
@@ -94,9 +114,18 @@ public sealed class ServicoExterior
     [DFeElement(TipoCampo.StrNumber, "nRE", Min = 1, Max = 12, Ocorrencia = Ocorrencia.NaoObrigatoria)]
     public string? NumeroRegistroExportacao { get; set; }
 
+    [DFeElement(TipoCampo.Str, "nDUIMP", Min = 15, Max = 15, Ocorrencia = Ocorrencia.NaoObrigatoria)]
+    public string? Duimp { get; set; }
+
+    [DFeElement(TipoCampo.Str, "nDUE", Min = 14, Max = 14, Ocorrencia = Ocorrencia.NaoObrigatoria)]
+    public string? Due { get; set; }
+
     /// <summary>
     /// Compartilhamento de informações com o MDIC.
     /// </summary>
     [DFeElement(TipoCampo.Enum, "mdic", Ocorrencia = Ocorrencia.Obrigatoria)]
     public CompartilharMDIC CompartilharMDIC { get; set; } = CompartilharMDIC.NaoEnviar;
+
+    [DFeElement(TipoCampo.Str, "nContCambio", Min = 1, Max = 20, Ocorrencia = Ocorrencia.NaoObrigatoria)]
+    public string? ContratoCambio { get; set; }
 }

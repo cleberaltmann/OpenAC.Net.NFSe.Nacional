@@ -92,6 +92,12 @@ public sealed class InfDps
     [DFeElement(TipoCampo.Enum, "tpEmit", Ocorrencia = Ocorrencia.Obrigatoria)]
     public EmitenteDps TipoEmitente { get; set; } = EmitenteDps.Prestador;
 
+    [DFeElement(TipoCampo.Int, "cMotivoEmisTI", Ocorrencia = Ocorrencia.NaoObrigatoria)]
+    public int? MotivoEmissaoTomadorIntermediario { get; set; }
+
+    [DFeElement(TipoCampo.Enum, "finNFSe", Ocorrencia = Ocorrencia.NaoObrigatoria)]
+    public RTCFinNFSe? FinalidadeNFSe { get; set; }
+
     /// <summary>
     /// Código da localidade do emitente.
     /// </summary>
@@ -115,6 +121,12 @@ public sealed class InfDps
     /// </summary>
     [DFeElement("toma", Ocorrencia = Ocorrencia.NaoObrigatoria)]
     public InfoPessoaNFSe? Tomador { get; set; }
+
+    [DFeElement(TipoCampo.Enum, "indDest", Ocorrencia = Ocorrencia.NaoObrigatoria)]
+    public RTCIndDest? IndicadorDestinatario { get; set; }
+
+    [DFeElement("dest", Ocorrencia = Ocorrencia.NaoObrigatoria)]
+    public RTCInfoDest? Destinatario { get; set; }
 
     /// <summary>
     /// Informações do intermediário, se houver.

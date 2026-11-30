@@ -66,5 +66,8 @@ public enum ModoPrestacao
     /// 4 - Movimento Temporário de Pessoas Físicas
     /// </summary>
     [DFeEnum("4")]
-    MovimentoTemporarioPessoasFisicas = 4
+    MovimentoTemporarioPessoasFisicas = 4,
+
+    [DFeEnum("5")]
+    ConsumoConcomitante = 5
 }

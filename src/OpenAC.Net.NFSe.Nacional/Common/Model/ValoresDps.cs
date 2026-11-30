@@ -30,6 +30,7 @@
 // ***********************************************************************
 
 using OpenAC.Net.DFe.Core.Attributes;
+using OpenAC.Net.DFe.Core.Serializer;
 
 namespace OpenAC.Net.NFSe.Nacional.Common.Model;
 
@@ -56,9 +57,21 @@ public sealed class ValoresDps
     [DFeElement("vDedRed", Ocorrencia = Ocorrencia.NaoObrigatoria)]
     public ValoresDeducaoReducao? ValoresDeducaoReducao { get; set; }
 
+    [DFeElement("vAjusteBC", Ocorrencia = Ocorrencia.NaoObrigatoria)]
+    public AjusteBaseDps? AjusteBase { get; set; }
+
     /// <summary>
     /// Tributos incidentes na operação.
     /// </summary>
     [DFeElement("trib", Ocorrencia = Ocorrencia.Obrigatoria)]
     public TributosNFSe Tributos { get; set; } = new();
+}
+
+public sealed class AjusteBaseDps
+{
+    [DFeElement(TipoCampo.De2, "vAjusteBCISSQN", Ocorrencia = Ocorrencia.NaoObrigatoria)]
+    public decimal? ValorIssqn { get; set; }
+
+    [DFeElement(TipoCampo.De2, "vAjusteBCIBSCBSComExt", Ocorrencia = Ocorrencia.NaoObrigatoria)]
+    public decimal? ComercioExterior { get; set; }
 }

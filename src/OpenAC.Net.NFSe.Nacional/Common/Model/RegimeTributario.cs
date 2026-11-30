@@ -55,6 +55,9 @@ public sealed class RegimeTributario
     [DFeElement(TipoCampo.Enum, "regApTribSN", Ocorrencia = Ocorrencia.NaoObrigatoria)]
     public RegimeApuracao? RegimeApuracao { get; set; }
 
+    [DFeElement(TipoCampo.Int, "regApIBSCBSSN", Ocorrencia = Ocorrencia.NaoObrigatoria)]
+    public int? RegimeApuracaoIBSCBSSN { get; set; }
+
     /// <summary>
     /// Regime especial tributário do prestador.
     /// </summary>

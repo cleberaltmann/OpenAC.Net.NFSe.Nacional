@@ -44,8 +44,8 @@ public sealed class RTCInfoIBSCBS
     /// Indicador da finalidade da emissão de NFS-e (finNFSe).
     /// TSRTCFinNFSe.
     /// </summary>
-    [DFeElement(TipoCampo.Enum, "finNFSe", Ocorrencia = Ocorrencia.Obrigatoria)]
-    public RTCFinNFSe FinalidadeNFSe { get; set; }
+    [DFeElement(TipoCampo.Enum, "finNFSe", Ocorrencia = Ocorrencia.NaoObrigatoria)]
+    public RTCFinNFSe? FinalidadeNFSe { get; set; }
 
     /// <summary>
     /// Indica operação de uso ou consumo pessoal (art.57) (indFinal).
@@ -85,8 +85,8 @@ public sealed class RTCInfoIBSCBS
     /// A respeito do Destinatário dos serviços (indDest).
     /// TSRTCIndDest.
     /// </summary>
-    [DFeElement(TipoCampo.Enum, "indDest", Ocorrencia = Ocorrencia.Obrigatoria)]
-    public RTCIndDest IndicadorDestinatario { get; set; }
+    [DFeElement(TipoCampo.Enum, "indDest", Ocorrencia = Ocorrencia.NaoObrigatoria)]
+    public RTCIndDest? IndicadorDestinatario { get; set; }
 
     /// <summary>
     /// Grupo de informações relativas ao Destinatário (dest).

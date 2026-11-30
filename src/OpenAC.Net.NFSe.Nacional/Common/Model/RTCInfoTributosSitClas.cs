@@ -26,13 +26,13 @@ public sealed class RTCInfoTributosSitClas
     /// <summary>
     /// Código de Situação Tributária do IBS e da CBS.
     /// </summary>
-    [DFeElement(TipoCampo.Str, "CST", Min = 3, Max = 3, Ocorrencia = Ocorrencia.Obrigatoria)]
+    [DFeElement(TipoCampo.Str, "CST", Min = 3, Max = 3, Ocorrencia = Ocorrencia.NaoObrigatoria)]
     public string CodigoSituacaoTributaria { get; set; } = string.Empty;
 
     /// <summary>
     /// Código de Classificação Tributária do IBS e da CBS.
     /// </summary>
-    [DFeElement(TipoCampo.Str, "cClassTrib", Min = 6, Max = 6, Ocorrencia = Ocorrencia.Obrigatoria)]
+    [DFeElement(TipoCampo.Str, "cClassTrib", Min = 6, Max = 6, Ocorrencia = Ocorrencia.NaoObrigatoria)]
     public string CodigoClassificacaoTributaria { get; set; } = string.Empty;
 
     /// <summary>

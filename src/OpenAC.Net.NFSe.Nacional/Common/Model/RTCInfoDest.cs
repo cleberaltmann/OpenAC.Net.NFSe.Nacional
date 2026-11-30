@@ -28,6 +28,7 @@ public sealed class RTCInfoDest
     /// <summary>
     /// Número do CNPJ do Destinatário do serviço.
     /// </summary>
+    [DFeElement(TipoCampo.Str, "CNPJ", Ocorrencia = Ocorrencia.NaoObrigatoria)]
     public string? CNPJ { get; set; }
     /// <summary>
     ///  CPF (Cadastro de Pessoas Físicas).

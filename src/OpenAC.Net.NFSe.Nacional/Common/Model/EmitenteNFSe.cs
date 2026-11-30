@@ -44,7 +44,7 @@ public sealed class EmitenteNFSe
     /// <summary>
     /// CNPJ do emitente.
     /// </summary>
-    [DFeElement(TipoCampo.StrNumber, "CNPJ", Min = 14, Max = 14, Ocorrencia = Ocorrencia.NaoObrigatoria)]
+    [DFeElement(TipoCampo.Str, "CNPJ", Min = 14, Max = 14, Ocorrencia = Ocorrencia.NaoObrigatoria)]
     public string? CNPJ { get; set; }
     
     /// <summary>

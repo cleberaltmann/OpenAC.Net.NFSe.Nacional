@@ -71,7 +71,7 @@ public sealed class InfPedReg
     /// <summary>
     /// CNPJ do autor do evento.
     /// </summary>
-    [DFeElement(TipoCampo.StrNumber, "CNPJAutor", Min = 14, Max = 14, Ocorrencia = Ocorrencia.NaoObrigatoria)]
+    [DFeElement(TipoCampo.Str, "CNPJAutor", Min = 14, Max = 14, Ocorrencia = Ocorrencia.NaoObrigatoria)]
     public string? CNPJAutor { get; set; }
     
     /// <summary>
