@@ -39,6 +39,9 @@ public class TestSerializacaoDpsNT009
         var servico = xml.Element(ns + "serv")!.Element(ns + "cServ")!;
         Assert.AreEqual("10", servico.Element(ns + "cAtvSN")?.Value);
         Assert.AreEqual("Servico de teste", servico.Elements(ns + "xDescServ").Single().Value);
+        var servicoRelido = Informacoes(Dps.Load(dps.GetXml())).Descendants(ns + "cServ").Single();
+        Assert.AreEqual("Servico de teste", servicoRelido.Elements(ns + "xDescServ").Single().Value);
+        Assert.IsTrue(servicoRelido.Elements(ns + "cAtvSN").Single().ElementsAfterSelf(ns + "xDescServ").Any());
         var trib = xml.Element(ns + "IBSCBS")!.Element(ns + "valores")!.Element(ns + "trib")!;
         Assert.AreEqual("000", trib.Element(ns + "CST")?.Value);
         Assert.AreEqual("000001", trib.Element(ns + "cClassTrib")?.Value);
@@ -51,7 +54,7 @@ public class TestSerializacaoDpsNT009
         var dps = new Dps();
         var exterior = dps.Informacoes.Servico.ServicoExterior = new ServicoExterior
         {
-            CodMoeda = 8, NumeroFatura = "F-1", ValorFatura = 37.50m
+            CodMoeda = 8, NumeroFatura = "0001", ValorFatura = 37.50m, ContratoCambio = "00023"
         };
         dps.Informacoes.Valores.AjusteBase = new AjusteBaseDps { ValorIssqn = 2m, ComercioExterior = 1.25m };
         var xml = Informacoes(dps);
@@ -59,13 +62,20 @@ public class TestSerializacaoDpsNT009
         var comExt = xml.Element(ns + "serv")!.Element(ns + "comExt")!;
         Assert.AreEqual("008", comExt.Element(ns + "tpMoeda")?.Value);
         Assert.IsNull(comExt.Element(ns + "vServMoeda"));
-        Assert.AreEqual("F-1", comExt.Element(ns + "nFatura")?.Value);
+        Assert.AreEqual("0001", comExt.Element(ns + "nFatura")?.Value);
+        Assert.AreEqual("00023", comExt.Element(ns + "nContCambio")?.Value);
         Assert.AreEqual(37.50m, (decimal)comExt.Element(ns + "vFatura")!);
         var ajuste = xml.Element(ns + "valores")!.Element(ns + "vAjusteBC")!;
         Assert.AreEqual(2m, (decimal)ajuste.Element(ns + "vAjusteBCISSQN")!);
         Assert.AreEqual(1.25m, (decimal)ajuste.Element(ns + "vAjusteBCIBSCBSComExt")!);
+        var releitura = Dps.Load(dps.GetXml());
+        Assert.AreEqual(8, releitura.Informacoes.Servico.ServicoExterior!.CodMoeda);
+        Assert.IsNull(Informacoes(releitura).Descendants(ns + "vServMoeda").SingleOrDefault());
         exterior.ValorServico = 0m;
-        Assert.AreEqual(0m, (decimal)Informacoes(dps).Descendants(ns + "vServMoeda").Single());
+        var zeroExplicito = Dps.Load(dps.GetXml());
+        Assert.AreEqual(0m, (decimal)Informacoes(zeroExplicito).Descendants(ns + "vServMoeda").Single());
+        exterior.ValorServico = 14.25m;
+        Assert.AreEqual(14.25m, Dps.Load(dps.GetXml()).Informacoes.Servico.ServicoExterior!.ValorServico);
     }
 
     [TestMethod]
@@ -83,6 +93,7 @@ public class TestSerializacaoDpsNT009
         Assert.IsNull(xml.Element(ns + "finNFSe"));
         Assert.IsNull(xml.Descendants(ns + "regApIBSCBSSN").SingleOrDefault());
         Assert.AreEqual("Servico anterior", xml.Descendants(ns + "xDescServ").Single().Value);
+        Assert.AreEqual("Servico anterior", Informacoes(Dps.Load(dps.GetXml())).Descendants(ns + "xDescServ").Single().Value);
         var rtc = xml.Element(ns + "IBSCBS")!;
         Assert.AreEqual("0", rtc.Element(ns + "finNFSe")?.Value);
         var trib = rtc.Element(ns + "valores")!.Element(ns + "trib")!;

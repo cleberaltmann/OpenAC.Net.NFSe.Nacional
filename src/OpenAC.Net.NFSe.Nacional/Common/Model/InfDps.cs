@@ -134,11 +134,30 @@ public sealed class InfDps
     [DFeElement("interm", Ocorrencia = Ocorrencia.NaoObrigatoria)]
     public InfoPessoaNFSe? Intermediario { get; set; }
 
+    private ServicoNFSe servico = new();
+
     /// <summary>
     /// Informações do serviço prestado.
     /// </summary>
     [DFeElement("serv", Ocorrencia = Ocorrencia.Obrigatoria)]
-    public ServicoNFSe Servico { get; set; } = new();
+    public ServicoNFSe Servico
+    {
+        get => servico;
+        set
+        {
+            servico = value;
+            // O leitor 1.6 preenche as duas posições de xDescServ a partir da mesma tag.
+            // finNFSe no cabeçalho identifica o leiaute da NT 009, inclusive ao reler XML histórico.
+            var informacoes = value?.Informacoes;
+            if (informacoes?.Descricao != null && informacoes.DescricaoNT009 != null)
+            {
+                if (FinalidadeNFSe.HasValue)
+                    informacoes.Descricao = null;
+                else
+                    informacoes.DescricaoNT009 = null;
+            }
+        }
+    }
 
     /// <summary>
     /// Valores da DPS.

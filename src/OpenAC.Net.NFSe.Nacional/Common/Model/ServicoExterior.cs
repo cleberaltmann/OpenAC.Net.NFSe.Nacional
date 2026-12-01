@@ -55,18 +55,11 @@ public sealed class ServicoExterior
     /// <summary>
     /// Código da moeda (3 dígitos).
     /// </summary>
-    [DFeIgnore]
+    [DFeElement(TipoCampo.Int, "tpMoeda", Min = 3, Max = 3, Ocorrencia = Ocorrencia.Obrigatoria)]
     public int CodMoeda { get; set; }
 
-    [DFeElement(TipoCampo.Str, "tpMoeda", Min = 3, Max = 3, Ocorrencia = Ocorrencia.Obrigatoria)]
-    public string CodigoMoedaXml
-    {
-        get => CodMoeda.ToString("D3", System.Globalization.CultureInfo.InvariantCulture);
-        set => CodMoeda = int.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
-    }
-
     /// <summary>
-    /// Valor do serviço na moeda informada.
+    /// Valor do serviço na moeda informada nos leiautes anteriores à Release 2.
     /// </summary>
     [DFeIgnore]
     public decimal ValorServico
@@ -75,10 +68,12 @@ public sealed class ServicoExterior
         set => ValorServicoXml = value;
     }
 
+    // O núcleo 1.6 atribui zero a um decimal ao reler uma tag ausente.
+    // A propriedade anulável preserva a diferença entre omissão e zero explícito.
     [DFeElement(TipoCampo.De2, "vServMoeda", Min = 4, Max = 18, Ocorrencia = Ocorrencia.NaoObrigatoria)]
     public decimal? ValorServicoXml { get; set; }
 
-    [DFeElement(TipoCampo.Str, "nFatura", Min = 1, Max = 20, Ocorrencia = Ocorrencia.NaoObrigatoria)]
+    [DFeElement(TipoCampo.StrNumber, "nFatura", Min = 1, Max = 20, Ocorrencia = Ocorrencia.NaoObrigatoria)]
     public string? NumeroFatura { get; set; }
 
     [DFeElement(TipoCampo.De2, "vFatura", Ocorrencia = Ocorrencia.NaoObrigatoria)]
@@ -126,6 +121,6 @@ public sealed class ServicoExterior
     [DFeElement(TipoCampo.Enum, "mdic", Ocorrencia = Ocorrencia.Obrigatoria)]
     public CompartilharMDIC CompartilharMDIC { get; set; } = CompartilharMDIC.NaoEnviar;
 
-    [DFeElement(TipoCampo.Str, "nContCambio", Min = 1, Max = 20, Ocorrencia = Ocorrencia.NaoObrigatoria)]
+    [DFeElement(TipoCampo.StrNumber, "nContCambio", Min = 1, Max = 20, Ocorrencia = Ocorrencia.NaoObrigatoria)]
     public string? ContratoCambio { get; set; }
 }

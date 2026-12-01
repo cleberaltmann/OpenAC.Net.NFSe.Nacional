@@ -63,7 +63,7 @@ public sealed class InformacoesServico
     [DFeElement(TipoCampo.Str, "cNBS", Min = 9, Max = 9, Ocorrencia = Ocorrencia.NaoObrigatoria)]
     public string? CodNBS { get; set; }
 
-    [DFeElement(TipoCampo.Str, "cAtvSN", Ocorrencia = Ocorrencia.NaoObrigatoria)]
+    [DFeElement(TipoCampo.StrNumberFill, "cAtvSN", Min = 2, Max = 2, Ocorrencia = Ocorrencia.NaoObrigatoria)]
     public string? CodigoAtividadeSimples { get; set; }
     
     /// <summary>
