@@ -58,7 +58,7 @@ public sealed class RTCInfoIBSCBS
     /// Código indicador da operação de fornecimento (cIndOp).
     /// TSRTCCodIndOp:6 dígitos numéricos.
     /// </summary>
-    [DFeElement(TipoCampo.StrNumber, "cIndOp", Min =6, Max =6, Ocorrencia = Ocorrencia.Obrigatoria)]
+    [DFeElement(TipoCampo.StrNumber, "cIndOp", Min = 6, Max = 6, Ocorrencia = Ocorrencia.NaoObrigatoria)]
     public string CodigoIndicadorOperacao { get; set; } = string.Empty;
 
     /// <summary>
