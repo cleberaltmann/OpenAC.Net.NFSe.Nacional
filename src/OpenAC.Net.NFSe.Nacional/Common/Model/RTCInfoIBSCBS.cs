@@ -29,6 +29,7 @@
 // <summary></summary>
 // ***********************************************************************
 
+using System.Collections.Generic;
 using OpenAC.Net.DFe.Core.Attributes;
 using OpenAC.Net.DFe.Core.Serializer;
 using OpenAC.Net.NFSe.Nacional.Common.Types;
@@ -99,6 +100,19 @@ public sealed class RTCInfoIBSCBS
     /// </summary>
     [DFeElement("imovel", Ocorrencia = Ocorrencia.NaoObrigatoria)]
     public RTCInfoImovel? Imovel { get; set; }
+    /// <summary>
+    /// Grupo de informações relativas aos bens móveis objetos de locação (bensMoveis).
+    /// </summary>
+    [DFeCollection("bensMoveis", MinSize = 0, MaxSize = 1000, Ocorrencia = Ocorrencia.NaoObrigatoria)]
+    public List<RTCInfoBensMoveis> BensMoveis { get; set; } = new();
+
+    /// <summary>
+    /// Dados das operações condominiais do código de tributação nacional 99.05.01.
+    /// </summary>
+    [DFeElement("condominios", Ocorrencia = Ocorrencia.NaoObrigatoria)]
+    public RTCInfoCondominios? Condominios { get; set; }
+
+
 
     /// <summary>
     /// Grupo de informações relativas aos valores do serviço prestado para IBS e CBS (valores).

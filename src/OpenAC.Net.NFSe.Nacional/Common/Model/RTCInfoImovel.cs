@@ -12,6 +12,7 @@
 // </copyright>
 // ***********************************************************************
 
+using System.Collections.Generic;
 using OpenAC.Net.DFe.Core.Attributes;
 using OpenAC.Net.DFe.Core.Serializer;
 
@@ -22,6 +23,25 @@ namespace OpenAC.Net.NFSe.Nacional.Common.Model;
 /// </summary>
 public sealed class RTCInfoImovel
 {
+
+    /// <summary>
+    /// Código do município do endereço do imóvel (Tabela do IBGE) (cMun).
+    /// </summary>
+    [DFeElement(TipoCampo.StrNumberFill, "cMun", Min = 7, Max = 7, Ocorrencia = Ocorrencia.NaoObrigatoria)]
+    public string? CodigoMunicipio { get; set; }
+
+    /// <summary>
+    /// Grupo de informações relativas às operações de locação, cessão onerosa ou arrendamento de bens imóveis (gLocacao).
+    /// </summary>
+    [DFeElement("gLocacao", Ocorrencia = Ocorrencia.NaoObrigatoria)]
+    public RTCLocacaoImovel? Locacao { get; set; }
+
+    /// <summary>
+    /// Grupo de informações relativas às unidades imobiliárias objeto da operação (gUnidImob).
+    /// </summary>
+    [DFeCollection("gUnidImob", MinSize = 0, MaxSize = 99, Ocorrencia = Ocorrencia.NaoObrigatoria)]
+    public List<RTCUnidadesImobiliarias> UnidadesImobiliarias { get; set; } = new();
+
     /// <summary>
     /// Inscrição imobiliária fiscal.
     /// </summary>
